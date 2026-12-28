@@ -1,0 +1,7 @@
+/* universal-selector
+*{
+    property: value;
+} */
+*{
+    color: red;
+}

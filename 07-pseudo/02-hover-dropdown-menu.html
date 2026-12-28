@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>dropdown</title>
+        <style>
+            .menu-item {
+                position: relative;
+            }
+            .dropdown {
+                position: absolute;
+                max-height: 0;
+                overflow: hidden;
+                transition: all 0.3s ease;
+                padding: 0px;
+                width: 100px;
+            }
+            .menu-link:hover + .dropdown {
+                max-height: 200px;
+            }
+        </style>
+    </head>
+    <body>
+        <ul class="menu">
+            <li class="menu-item">
+                <a class="menu-link" href="#">Dropdwon</a>
+                <ul class="dropdown">
+                    <li class="dropdown-item">
+                        <a class="dropdown-link" href="#">option</a>
+                    </li>
+                    <li class="dropdown-item">
+                        <a class="dropdown-link" href="#">option</a>
+                    </li>
+                    <li class="dropdown-item">
+                        <a class="dropdown-link" href="#">option</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </body>
+</html>

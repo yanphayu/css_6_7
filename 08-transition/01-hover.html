@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transition on hover</title>
+    <style>
+        .box{
+            width: 100px;
+            height: 100px;
+            background: red;
+            /* transition-property: border-radius,background,rotate; */
+            /* transition-property: all;
+            transition-duration: 0.1s;
+            transition-timing-function: linear; */
+            transition: all 0.1s linear;
+            display: inline-block;
+            user-select: none;
+        }
+        .box:hover{
+            background: blue;
+            border-radius: 50%;
+            rotate: 90deg;
+        }
+        .box:active{
+            background: red;
+            border-radius: 0%;
+            rotate: 0deg;
+        }
+    </style>
+</head>
+<body>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+</body>
+</html>

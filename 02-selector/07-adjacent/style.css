@@ -1,0 +1,7 @@
+/* adjacent sibling
+tagA + tagB{
+    property: value;
+} */
+div + p{
+    background-color: red;
+}

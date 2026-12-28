@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prespective</title>
+    <style>
+        .parent{
+            width: 150px;
+            height: 200px;
+            border: 3px solid #000;
+            margin: 1rem auto;
+            perspective: 1000px;
+            cursor: grabbing;
+            position: relative;
+        }
+        .child{
+            position: absolute;
+            inset: 0;
+            background: url(https://m.media-amazon.com/images/I/91pOF7APCkL._UF1000,1000_QL80_.jpg);
+            background-size: 100% auto;
+            transform-origin: top left;
+            transition: all 0.3s linear;
+        }
+        .parent:hover .child{
+            transform: rotateY(-35deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- .parent>.child -->
+    <div class="parent">
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sit ex
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum, laudantium?
+        </p>
+        <div class="child"></div>
+    </div>
+</body>
+</html>

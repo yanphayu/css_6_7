@@ -1,0 +1,7 @@
+/* tag > sub-tag
+parent > child{
+    property: value;
+} */
+.box .sub-box > p{
+    color: red;
+}

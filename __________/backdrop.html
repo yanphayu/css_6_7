@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                min-height: 100vh;
+                /* background: black; */
+                 background:
+                    radial-gradient(circle at 20% 30%, #ed3a3a, transparent 40%),
+                    radial-gradient(circle at 80% 70%, #2563eb, transparent 40%),
+                    #000;
+            }
+            .card {
+                width: 400px;
+                height: 200px;
+
+                margin: auto;
+                transform: translateY(10rem);
+
+                background: rgba(255, 255, 255, 0.05);
+
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+
+                border-radius: 15px;
+
+                box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 0 20px rgba(255, 255, 255, 0.05);
+
+                color: white;
+                font: bold 2rem sans-serif;
+                text-align: center;
+                padding-top: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">Welcome</div>
+    </body>
+</html>

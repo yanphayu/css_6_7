@@ -1,0 +1,11 @@
+/* class selector
+.class-name{
+    property: value;
+} */
+.heading{
+    color: red;
+}
+.paragraph{
+    background-color: black;
+    color: greenyellow;
+}

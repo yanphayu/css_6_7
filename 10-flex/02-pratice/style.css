@@ -1,0 +1,22 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+nav{
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+}
+.nav-brand{
+    width: 200px;
+    background: red;
+}
+.nav-link{
+    width: 200px;
+    background: blue;
+}
+.nav-action{
+    width: 200px;
+    background: green;
+}

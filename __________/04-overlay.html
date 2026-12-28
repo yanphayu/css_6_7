@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card{
+            width: 300px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        .box{
+            width: 100%;
+            height: 100%;
+            background: url(https://i.pinimg.com/736x/5b/76/bd/5b76bd3a72ad325b363040b45931e54c.jpg);
+            background-size: 100% 100%;   
+        }
+        .card:hover .box{
+            transform: scale(1.1);
+        }
+        .card:hover::before{
+            content: "Hello \2192";
+            position: absolute;
+            inset: 0px;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: grid;
+            place-content: center;
+            align-items: center;
+            color: white;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="box"></div>
+    </div>
+</body>
+</html>

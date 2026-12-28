@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>haha</title>
+        <style>
+            select {
+                --color: pink;
+
+                appearance: base-select;
+                color: var(--color);
+                border: 1px solid var(--color);
+            }
+
+            select::picker(select) {
+                appearance: base-select;
+                border: 1px solid var(--color);
+                border-radius: 10px;
+                margin-block: 5px;
+            }
+
+            select::picker-icon{
+                transition: all 0.1s ease;
+            }
+
+            select:open::picker-icon{
+                rotate: 180deg;
+            }
+
+            option {
+                color: var(--color);
+            }
+
+            option::checkmark{
+                content: "";
+            }
+
+            option:checked {
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <select style="--color:blue">
+            <option>option</option>
+            <option>option</option>
+            <option>option</option>
+        </select>
+        <select style="--color:red">
+            <option>option</option>
+            <option>option</option>
+            <option>option</option>
+        </select>
+        <select style="--color:black">
+            <option>option</option>
+            <option>option</option>
+            <option>option</option>
+        </select>
+        <select style="--color:green">
+            <option>option</option>
+            <option>option</option>
+            <option>option</option>
+        </select>
+    </body>
+</html>

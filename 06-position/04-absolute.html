@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absolute&relative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            width: 600px;
+            height: 600px;
+            background-image: url(https://i.pinimg.com/736x/9e/2f/ad/9e2fad3e9260ddf79d6d399992e389ca.jpg);
+            background-size: 100% auto;
+            margin: 1rem auto;
+            position: relative;
+
+            border-radius: 50%;
+        }
+        .box{
+            width: 200px;
+            height: 200px;
+            background-color: #38A93F;
+
+            border-radius: 50%;
+            border: 5px solid white;
+
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+        }
+        .container img{
+            width: 100px;
+            position: absolute;
+            right: 200px;
+        }
+    </style>
+</head>
+<body>
+    <!-- .container>.box -->
+    <div class="container">
+        <div class="box"></div>
+        <img src="bomb.png" alt="">
+    </div>
+</body>
+</html>

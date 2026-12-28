@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                height: 500px;
+                border: 10px solid black;
+
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 1rem;
+
+                flex-direction: row;
+
+                /* flex-wrap: wrap; */
+                align-content: space-evenly;
+
+                padding: 1rem;
+            }
+            .box {
+                width: 100px;
+                height: 100px;
+                background: dodgerblue;
+                font-size: 40px;
+            }
+            .box4{
+                flex-grow: 1;
+                flex-shrink: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box box1">1</div>
+        <div class="box box2">2</div>
+        <div class="box box3">3</div>
+        <div class="box box4">4</div>
+        <div class="box box5">5</div>
+        <div class="box box6">6</div>
+        <div class="box box7">7</div>
+        <div class="box box8">8</div>
+        <div class="box box9">9</div>
+    </body>
+</html>

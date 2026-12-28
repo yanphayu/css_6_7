@@ -1,0 +1,11 @@
+/* descendant selector
+parent child/grandChild{
+    property: value;
+} */
+.box p{
+    color: red;
+}
+
+.box div p{
+    color: blue;
+}

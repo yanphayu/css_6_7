@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    scroll-margin-top: 3rem;
+}
+.navbar{
+    width: 100%;
+    padding-block: 1rem;
+    background-color: rgba(0, 0, 0, 0.333);
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
+.navbar a{
+    margin-inline: 1rem;
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+}
+section{
+    min-height: 100vh;
+    padding: 1rem;
+}
+section h1{
+    border-left: 5px solid black;
+    padding-inline: 1rem;
+}

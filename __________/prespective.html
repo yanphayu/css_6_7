@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent{
+            width: 300px;
+            height: 300px;
+            border: 10px solid black;
+            /* background: black; */
+            margin: 4rem auto;
+            /* perspective: 1000px; */
+            transform-style: preserve-3d;
+            transform: rotateY(0deg);
+        }
+        .child{
+            width: 100%;
+            height: 100%;
+            background: dodgerblue;
+            transform: perspective(1000px) rotateY(0deg);
+            /* backface-visibility: hidden; */
+            /* transform-origin: top left; */
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <div class="child"></div>
+    </div>
+</body>
+</html>

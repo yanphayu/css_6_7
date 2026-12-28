@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ល្បែងសំណួរ CSS: ការកំណត់អក្សរ</title>
+    
+    <!-- Google Fonts: Kantumruy Pro for clean Khmer & JetBrains Mono for CSS snippets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#080B12',
+                        surface: '#111622',
+                        surfaceHover: '#182032',
+                        neon: '#FFD400',
+                        neonGlow: 'rgba(255, 212, 0, 0.35)',
+                    },
+                    fontFamily: {
+                        khmer: ['"Kantumruy Pro"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Futuristic Developer Aesthetic & Animations -->
+    <style>
+        /* Ensure strict non-italicized, highly legible Khmer typography */
+        body {
+            background-color: #080B12;
+            color: #F8FAFC;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-style: normal !important;
+            line-height: 1.75;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 212, 0, 0.06) 0%, transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.05) 0%, transparent 35%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+
+        /* Enforce normal font-style on all Khmer text elements */
+        * {
+            font-style: normal;
+        }
+
+        /* Code Chip Styling */
+        .code-chip {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: rgba(255, 212, 0, 0.12);
+            color: #FFD400;
+            border: 1px solid rgba(255, 212, 0, 0.25);
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.92em;
+            font-weight: 500;
+            display: inline-block;
+            direction: ltr;
+        }
+
+        /* Glowing Neon Button */
+        .btn-neon {
+            background-color: #FFD400;
+            color: #080B12;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(255, 212, 0, 0.35);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-neon:hover {
+            background-color: #FFE033;
+            box-shadow: 0 0 32px rgba(255, 212, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-neon:active {
+            transform: translateY(0);
+        }
+
+        /* Option Card Interactions */
+        .option-card {
+            background-color: #111622;
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .option-card:not(:disabled):hover {
+            background-color: #182032;
+            border-color: rgba(255, 212, 0, 0.5);
+            transform: translateX(4px);
+        }
+
+        .option-card.correct {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+            border-color: #10B981 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .option-card.wrong {
+            background-color: rgba(239, 68, 68, 0.14) !important;
+            border-color: #EF4444 !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Smooth Fade & Slide Animations */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-enter {
+            animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseStreak {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .streak-pop {
+            animation: pulseStreak 0.4s ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080B12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-neon selection:text-void">
+
+    <!-- Confetti Canvas Overlay -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- Top Developer Navbar -->
+    <header class="w-full border-b border-white/10 bg-surface/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-neon/15 border border-neon/40 flex items-center justify-center text-neon font-mono font-bold text-sm shadow-[0_0_15px_rgba(255,212,0,0.2)]">
+                    CSS
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-white tracking-wide">
+                        CSS Typography Lab
+                    </h1>
+                    <p class="text-xs text-slate-400">ការកំណត់អក្សរក្នុង CSS</p>
+                </div>
+            </div>
+
+            <!-- Sound Toggle & Quick Status -->
+            <div class="flex items-center gap-3">
+                <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-neon transition-colors" title="បើក/បិទសំឡេង">
+                    <!-- Sound On Icon -->
+                    <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <!-- Sound Off Icon -->
+                    <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-8">
+        <div class="w-full max-w-3xl">
+
+            <!-- ==================== 1. START SCREEN ==================== -->
+            <section id="start-screen" class="animate-enter bg-surface border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Decorative Terminal Dots -->
+                <div class="flex items-center gap-2 mb-6 pb-4 border-b border-white/10">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                    <span class="ml-2 font-mono text-xs text-slate-400">style.css — Quiz Mode</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-neon text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-neon animate-ping"></span>
+                        <span>សំណួរសាកល្បងសមត្ថភាព ១០ សំណួរ</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white leading-snug">
+                        ល្បែងសំណួរ CSS: <span class="text-neon">ការកំណត់អក្សរ</span>
+                    </h2>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        សាកល្បងចំណេះដឹងរបស់អ្នកអំពីការរចនា និងកំណត់ទម្រង់អក្សរនៅក្នុង CSS (ដូចជា <span class="code-chip">color</span>, <span class="code-chip">font-weight</span>, <span class="code-chip">text-align</span> និង Properties សំខាន់ៗផ្សេងទៀត)។
+                    </p>
+
+                    <!-- Feature Pills -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-void/60 border border-white/5 rounded-xl p-4">
+                            <div class="text-neon font-mono font-bold text-lg mb-1">១០ សំណួរ</div>
+                            <div class="text-xs sm:text-sm text-slate-400">គ្របដណ្តប់លើ CSS Text & Font Properties</div>
+                        </div>
+                        <div class="bg-void/60 border border-white/5 rounded-xl p-4">
+                            <div class="text-neon font-mono font-bold text-lg mb-1">ពន្យល់ភ្លាមៗ</div>
+                            <div class="text-xs sm:text-sm text-slate-400">បង្ហាញឧទាហរណ៍កូដ CSS ក្រោយឆ្លើយរួច</div>
+                        </div>
+                        <div class="bg-void/60 border border-white/5 rounded-xl p-4">
+                            <div class="text-neon font-mono font-bold text-lg mb-1">វាយតម្លៃពិន្ទុ</div>
+                            <div class="text-xs sm:text-sm text-slate-400">ពិនិត្យចម្លើយឡើងវិញនៅចុងបញ្ចប់</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="startQuiz()" class="btn-neon w-full sm:w-auto px-8 py-4 rounded-xl text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer">
+                            <span>ចាប់ផ្តើមលេង (Start Quiz)</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+            <section id="quiz-screen" class="hidden space-y-5">
+                
+                <!-- Top HUD: Question Counter, Score & Streak -->
+                <div class="bg-surface border border-white/10 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <span id="question-counter" class="text-sm sm:text-base font-bold text-white">
+                            សំណួរទី ១ នៃ ១០
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <!-- Streak Badge -->
+                        <div id="streak-badge" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold">
+                            <span>🔥 ជាប់គ្នា៖</span>
+                            <span id="streak-count" class="font-mono font-bold">0</span>
+                        </div>
+
+                        <!-- Live Score -->
+                        <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-neon/10 border border-neon/30">
+                            <span class="text-xs sm:text-sm text-slate-300">ពិន្ទុ៖</span>
+                            <span id="live-score" class="font-mono font-bold text-neon text-base sm:text-lg">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2 bg-void rounded-full overflow-hidden border border-white/5">
+                        <div id="progress-bar" class="h-full bg-neon transition-all duration-500 ease-out shadow-[0_0_12px_#FFD400]" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Question & Options Card -->
+                <div id="question-container" class="bg-surface border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                    
+                    <!-- Question Text -->
+                    <div>
+                        <div class="text-xs font-mono uppercase tracking-wider text-neon/80 mb-2">Question</div>
+                        <h3 id="question-text" class="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+                            <!-- Injected via JS -->
+                        </h3>
+                    </div>
+
+                    <!-- 4 Option Cards -->
+                    <div id="options-grid" class="grid grid-cols-1 gap-3.5">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <!-- Immediate Feedback & CSS Reference Explanation -->
+                    <div id="feedback-box" class="hidden rounded-xl p-5 border transition-all duration-300">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon" class="mt-0.5 shrink-0"></div>
+                            <div class="space-y-2 flex-grow">
+                                <h4 id="feedback-title" class="font-bold text-base sm:text-lg"></h4>
+                                <p id="feedback-meaning" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+                                <div class="pt-1">
+                                    <div class="text-xs text-slate-400 mb-1">ឧទាហរណ៍កូដ CSS (Example CSS):</div>
+                                    <code id="feedback-example" class="block bg-void border border-white/10 rounded-lg px-3.5 py-2.5 font-mono text-sm text-neon"></code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Button Footer -->
+                    <div id="next-container" class="hidden pt-2 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="btn-neon w-full sm:w-auto px-7 py-3.5 rounded-xl text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <span id="next-btn-text">បន្ទាប់ (Next)</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. RESULTS SCREEN ==================== -->
+            <section id="results-screen" class="hidden animate-enter space-y-6">
+                
+                <!-- Score Summary Card -->
+                <div class="bg-surface border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl text-center relative overflow-hidden">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-neon/15 border border-neon/40 text-4xl mb-4 shadow-[0_0_25px_rgba(255,212,0,0.25)]" id="result-emoji">
+                        🏆
+                    </div>
+
+                    <h2 id="result-badge-title" class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                        អស្ចារ្យណាស់!
+                    </h2>
+                    <p id="result-badge-desc" class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto mb-6">
+                        អ្នកមានការយល់ដឹងយ៉ាងច្បាស់លាស់អំពី CSS Text & Font Properties!
+                    </p>
+
+                    <!-- Score Metrics Grid -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+                        <div class="bg-void border border-white/10 rounded-xl p-4">
+                            <div class="text-xs text-slate-400 mb-1">ពិន្ទុសរុប</div>
+                            <div id="final-score" class="font-mono font-bold text-2xl sm:text-3xl text-neon">10/10</div>
+                        </div>
+                        <div class="bg-void border border-white/10 rounded-xl p-4">
+                            <div class="text-xs text-slate-400 mb-1">ភាគរយ</div>
+                            <div id="final-percent" class="font-mono font-bold text-2xl sm:text-3xl text-emerald-400">100%</div>
+                        </div>
+                        <div class="bg-void border border-white/10 rounded-xl p-4">
+                            <div class="text-xs text-slate-400 mb-1">ឆ្លើយត្រូវជាប់គ្នា</div>
+                            <div id="final-streak" class="font-mono font-bold text-2xl sm:text-3xl text-amber-400">10</div>
+                        </div>
+                    </div>
+
+                    <button onclick="restartQuiz()" class="btn-neon w-full sm:w-auto px-8 py-4 rounded-xl text-base sm:text-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>លេងម្តងទៀត (Play Again)</span>
+                    </button>
+                </div>
+
+                <!-- Breakdown Review of All 10 Questions -->
+                <div class="bg-surface border border-white/10 rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-neon"></span>
+                            <span>ពិនិត្យចម្លើយទាំង ១០ សំណួរឡើងវិញ</span>
+                        </h3>
+                        <span class="text-xs font-mono text-slate-400">Review</span>
+                    </div>
+
+                    <div id="review-list" class="space-y-4">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full py-4 text-center text-xs text-slate-500 border-t border-white/5">
+        <p>CSS Properties Interactive Quiz • បង្កើតឡើងសម្រាប់ការសិក្សាអភិវឌ្ឍន៍គេហទំព័រ</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. QUIZ DATA (Exact 10 Khmer Questions)
+        // ==========================================
+        const quizData = [
+            {
+                id: 1,
+                questionHtml: '១. តើ Property ណាមួយក្នុង CSS ត្រូវបានប្រើដើម្បីកំណត់ពណ៌អក្សរ?',
+                plainQuestion: '១. តើ Property ណាមួយក្នុង CSS ត្រូវបានប្រើដើម្បីកំណត់ពណ៌អក្សរ?',
+                options: [
+                    { label: 'A', text: 'font-color', isCode: true },
+                    { label: 'B', text: 'text-color', isCode: true },
+                    { label: 'C', text: 'color', isCode: true },
+                    { label: 'D', text: 'font-style', isCode: true }
+                ],
+                correctIndex: 2,
+                meaning: 'Property "color" ប្រើសម្រាប់កំណត់ពណ៌អក្សរ (មិនមែន font-color ឬ text-color ទេ)។',
+                exampleCss: 'color: red;'
+            },
+            {
+                id: 2,
+                questionHtml: '២. តើកូដ <span class="code-chip">font-weight: bold;</span> មានតួនាទីធ្វើអ្វី?',
+                plainQuestion: '២. តើកូដ font-weight: bold; មានតួនាទីធ្វើអ្វី?',
+                options: [
+                    { label: 'A', text: 'ប្តូរទៅជាអក្សរទ្រេត', isCode: false },
+                    { label: 'B', text: 'កំណត់ភាពដិតរបស់អក្សរ', isCode: false },
+                    { label: 'C', text: 'បង្កើនចន្លោះរវាងអក្សរ', isCode: false },
+                    { label: 'D', text: 'គូសបន្ទាត់ពីក្រោមអក្សរ', isCode: false }
+                ],
+                correctIndex: 1,
+                meaning: 'Property "font-weight" ប្រើសម្រាប់កំណត់ភាពដិត ឬកម្រាស់របស់អក្សរ (ឧទាហរណ៍ bold ឬលេខ 700)។',
+                exampleCss: 'font-weight: bold;'
+            },
+            {
+                id: 3,
+                questionHtml: '៣. តើ Property ណាមួយប្រើសម្រាប់រៀបអត្ថបទទៅ ឆ្វេង កណ្តាល ឬ ស្តាំ?',
+                plainQuestion: '៣. តើ Property ណាមួយប្រើសម្រាប់រៀបអត្ថបទទៅ ឆ្វេង កណ្តាល ឬ ស្តាំ?',
+                options: [
+                    { label: 'A', text: 'text-transform', isCode: true },
+                    { label: 'B', text: 'text-align', isCode: true },
+                    { label: 'C', text: 'letter-spacing', isCode: true },
+                    { label: 'D', text: 'text-decoration', isCode: true }
+                ],
+                correctIndex: 1,
+                meaning: 'Property "text-align" ប្រើសម្រាប់តម្រឹមអត្ថបទទៅឆ្វេង (left), កណ្តាល (center), ឬស្តាំ (right)។',
+                exampleCss: 'text-align: center;'
+            },
+            {
+                id: 4,
+                questionHtml: '៤. ប្រសិនបើអ្នកចង់បម្លែងអក្សរទាំងអស់ទៅជាអក្សរធំ (Uppercase) តើអ្នកត្រូវប្រើកូដ CSS មួយណា?',
+                plainQuestion: '៤. ប្រសិនបើអ្នកចង់បម្លែងអក្សរទាំងអស់ទៅជាអក្សរធំ (Uppercase) តើអ្នកត្រូវប្រើកូដ CSS មួយណា?',
+                options: [
+                    { label: 'A', text: 'text-transform: uppercase;', isCode: true },
+                    { label: 'B', text: 'font-style: uppercase;', isCode: true },
+                    { label: 'C', text: 'text-decoration: uppercase;', isCode: true },
+                    { label: 'D', text: 'font-family: uppercase;', isCode: true }
+                ],
+                correctIndex: 0,
+                meaning: 'Property "text-transform" ប្រើសម្រាប់បម្លែងអក្សរទៅជាអក្សរធំ (uppercase) ឬអក្សរតូច (lowercase)។',
+                exampleCss: 'text-transform: uppercase;'
+            },
+            {
+                id: 5,
+                questionHtml: '៥. តើ Property ណាមួយគ្រប់គ្រងចន្លោះរវាងអក្សរនីមួយៗ?',
+                plainQuestion: '៥. តើ Property ណាមួយគ្រប់គ្រងចន្លោះរវាងអក្សរនីមួយៗ?',
+                options: [
+                    { label: 'A', text: 'line-height', isCode: true },
+                    { label: 'B', text: 'font-size', isCode: true },
+                    { label: 'C', text: 'letter-spacing', isCode: true },
+                    { label: 'D', text: 'text-shadow', isCode: true }
+                ],
+                correctIndex: 2,
+                meaning: 'Property "letter-spacing" កំណត់គម្លាត ឬចន្លោះរវាងតួអក្សរនីមួយៗ។',
+                exampleCss: 'letter-spacing: 2px;'
+            },
+            {
+                id: 6,
+                questionHtml: '៦. តើធ្វើដូចម្តេចដើម្បីប្តូរអក្សរទៅជាអក្សរទ្រេតក្នុង CSS?',
+                plainQuestion: '៦. តើធ្វើដូចម្តេចដើម្បីប្តូរអក្សរទៅជាអក្សរទ្រេតក្នុង CSS?',
+                options: [
+                    { label: 'A', text: 'font-weight: italic;', isCode: true },
+                    { label: 'B', text: 'text-decoration: italic;', isCode: true },
+                    { label: 'C', text: 'font-style: italic;', isCode: true },
+                    { label: 'D', text: 'text-transform: italic;', isCode: true }
+                ],
+                correctIndex: 2,
+                meaning: 'Property "font-style" ប្រើសម្រាប់ប្តូរអក្សរទៅជាអក្សរទ្រេត (italic) ឬអក្សរធម្មតា (normal)។',
+                exampleCss: 'font-style: italic;'
+            },
+            {
+                id: 7,
+                questionHtml: '៧. តើ Property <span class="code-chip">font-family</span> មានអត្ថន័យអ្វី?',
+                plainQuestion: '៧. តើ Property font-family មានអត្ថន័យអ្វី?',
+                options: [
+                    { label: 'A', text: 'កំណត់ទំហំអក្សរ', isCode: false },
+                    { label: 'B', text: 'ជ្រើសប្រភេទអក្សរ (ពុម្ពអក្សរ)', isCode: false },
+                    { label: 'C', text: 'បន្ថែមស្រមោលខាងក្រោមអក្សរ', isCode: false },
+                    { label: 'D', text: 'កំណត់ចន្លោះរវាងបន្ទាត់', isCode: false }
+                ],
+                correctIndex: 1,
+                meaning: 'Property "font-family" ប្រើសម្រាប់ជ្រើសរើសប្រភេទពុម្ពអក្សរ (Font) សម្រាប់បង្ហាញលើគេហទំព័រ។',
+                exampleCss: 'font-family: Arial, "Khmer";'
+            },
+            {
+                id: 8,
+                questionHtml: '៨. តើ Property ណាមួយត្រូវបានប្រើដើម្បីគូសបន្ទាត់ពីក្រោម ពីលើ ឬដកបន្ទាត់ចេញពីអក្សរ?',
+                plainQuestion: '៨. តើ Property ណាមួយត្រូវបានប្រើដើម្បីគូសបន្ទាត់ពីក្រោម ពីលើ ឬដកបន្ទាត់ចេញពីអក្សរ?',
+                options: [
+                    { label: 'A', text: 'text-decoration', isCode: true },
+                    { label: 'B', text: 'text-shadow', isCode: true },
+                    { label: 'C', text: 'text-align', isCode: true },
+                    { label: 'D', text: 'font-style', isCode: true }
+                ],
+                correctIndex: 0,
+                meaning: 'Property "text-decoration" ប្រើសម្រាប់គូសបន្ទាត់ពីក្រោម (underline), ពីលើ (overline), ឬដកបន្ទាត់ចេញ (none)។',
+                exampleCss: 'text-decoration: underline;'
+            },
+            {
+                id: 9,
+                questionHtml: '៩. តើ Property <span class="code-chip">line-height</span> ប្រើសម្រាប់កំណត់អ្វី?',
+                plainQuestion: '៩. តើ Property line-height ប្រើសម្រាប់កំណត់អ្វី?',
+                options: [
+                    { label: 'A', text: 'ភាពដិតរបស់អក្សរ', isCode: false },
+                    { label: 'B', text: 'ទំហំអក្សរគិតជា px', isCode: false },
+                    { label: 'C', text: 'ចន្លោះរវាងបន្ទាត់', isCode: false },
+                    { label: 'D', text: 'ស្រមោលខាងក្រោមអក្សរ', isCode: false }
+                ],
+                correctIndex: 2,
+                meaning: 'Property "line-height" កំណត់កម្ពស់ ឬចន្លោះរវាងបន្ទាត់នីមួយៗនៃអត្ថបទឱ្យងាយស្រួលអាន។',
+                exampleCss: 'line-height: 1.8;'
+            },
+            {
+                id: 10,
+                questionHtml: '១០. តើ Property ណាមួយប្រើសម្រាប់បន្ថែមស្រមោលខាងក្រោមអក្សរ?',
+                plainQuestion: '១០. តើ Property ណាមួយប្រើសម្រាប់បន្ថែមស្រមោលខាងក្រោមអក្សរ?',
+                options: [
+                    { label: 'A', text: 'box-shadow', isCode: true },
+                    { label: 'B', text: 'text-decoration', isCode: true },
+                    { label: 'C', text: 'font-shadow', isCode: true },
+                    { label: 'D', text: 'text-shadow', isCode: true }
+                ],
+                correctIndex: 3,
+                meaning: 'Property "text-shadow" ប្រើសម្រាប់បន្ថែមស្រមោលនៅពីក្រោម ឬជុំវិញតួអក្សរ។',
+                exampleCss: 'text-shadow: 0 0 2px blue;'
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE MANAGEMENT
+        // ==========================================
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let currentStreak = 0;
+        let maxStreak = 0;
+        let hasAnsweredCurrent = false;
+        let userAnswers = []; // Stores { questionIndex, selectedIndex, isCorrect }
+        let soundEnabled = true;
+
+        // Khmer numerals helper for counter display
+        const khmerDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+        function toKhmerNum(num) {
+            return num.toString().split('').map(d => khmerDigits[parseInt(d)] || d).join('');
+        }
+
+        // ==========================================
+        // 3. WEB AUDIO API SOUND EFFECTS (Zero external URLs)
+        // ==========================================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(175, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'finish') {
+                    osc.type = 'sine';
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    });
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                }
+            } catch (e) {
+                // Ignore audio errors if blocked by browser policy
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+        }
+
+        // ==========================================
+        // 4. GAMEPLAY CONTROLLER
+        // ==========================================
+        function startQuiz() {
+            initAudio();
+            currentQuestionIndex = 0;
+            score = 0;
+            currentStreak = 0;
+            maxStreak = 0;
+            userAnswers = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            updateHUD();
+            renderQuestion();
+        }
+
+        function updateHUD() {
+            const total = quizData.length;
+            const currentNum = currentQuestionIndex + 1;
+
+            document.getElementById('question-counter').textContent = 
+                `សំណួរទី ${toKhmerNum(currentNum)} នៃ ${toKhmerNum(total)}`;
+            
+            document.getElementById('live-score').textContent = score;
+
+            // Progress bar percentage
+            const progressPercent = (currentNum / total) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Streak badge visibility
+            const streakBadge = document.getElementById('streak-badge');
+            const streakCount = document.getElementById('streak-count');
+            if (currentStreak >= 2) {
+                streakBadge.classList.remove('hidden');
+                streakBadge.classList.add('flex');
+                streakCount.textContent = currentStreak;
+                streakBadge.classList.remove('streak-pop');
+                void streakBadge.offsetWidth; // trigger reflow
+                streakBadge.classList.add('streak-pop');
+            } else {
+                streakBadge.classList.add('hidden');
+                streakBadge.classList.remove('flex');
+            }
+        }
+
+        function renderQuestion() {
+            hasAnsweredCurrent = false;
+            const q = quizData[currentQuestionIndex];
+
+            // Animate question container entry
+            const qContainer = document.getElementById('question-container');
+            qContainer.classList.remove('animate-enter');
+            void qContainer.offsetWidth;
+            qContainer.classList.add('animate-enter');
+
+            // Set Question HTML
+            document.getElementById('question-text').innerHTML = q.questionHtml;
+
+            // Hide feedback & next button
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('next-container').classList.add('hidden');
+
+            // Update Next button text on last question
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtnText.textContent = 'មើលលទ្ធផល (See Results)';
+            } else {
+                nextBtnText.textContent = 'បន្ទាប់ (Next)';
+            }
+
+            // Render 4 Options
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `option-btn-${idx}`;
+                btn.onclick = () => selectOption(idx);
+                btn.className = 'option-card w-full text-left p-4 sm:p-4.5 rounded-xl flex items-center justify-between gap-4 cursor-pointer group';
+
+                const textClass = opt.isCode 
+                    ? 'font-mono text-base sm:text-lg text-slate-100 group-hover:text-neon transition-colors' 
+                    : 'font-khmer text-base sm:text-lg text-slate-100 group-hover:text-white transition-colors';
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5 sm:gap-4">
+                        <span id="option-badge-${idx}" class="w-9 h-9 rounded-lg bg-void border border-white/15 group-hover:border-neon/60 group-hover:text-neon font-mono font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+                            ${opt.label}
+                        </span>
+                        <span class="${textClass}">${opt.text}</span>
+                    </div>
+                    <span id="option-status-${idx}" class="shrink-0"></span>
+                `;
+
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            // Update Score & Streak
+            if (isCorrect) {
+                score++;
+                currentStreak++;
+                if (currentStreak > maxStreak) maxStreak = currentStreak;
+                playTone('correct');
+            } else {
+                currentStreak = 0;
+                playTone('wrong');
+            }
+
+            // Record user answer for final breakdown
+            userAnswers.push({
+                questionIndex: currentQuestionIndex,
+                selectedIndex: selectedIndex,
+                isCorrect: isCorrect
+            });
+
+            updateHUD();
+
+            // Disable all option buttons & apply visual styling
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`option-btn-${idx}`);
+                const badge = document.getElementById(`option-badge-${idx}`);
+                const status = document.getElementById(`option-status-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.add('correct');
+                    badge.classList.add('!bg-emerald-500', '!text-void', '!border-emerald-400');
+                    status.innerHTML = `
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    `;
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                    badge.classList.add('!bg-rose-500', '!text-white', '!border-rose-400');
+                    status.innerHTML = `
+                        <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    `;
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Show Feedback Box with Reference Meaning & Example CSS
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackMeaning = document.getElementById('feedback-meaning');
+            const feedbackExample = document.getElementById('feedback-example');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-950/40', 'border-emerald-500/40', 'bg-rose-950/40', 'border-rose-500/40');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-950/40', 'border-emerald-500/40');
+                feedbackIcon.innerHTML = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">✓</span>`;
+                feedbackTitle.textContent = 'ត្រឹមត្រូវ! (Correct)';
+                feedbackTitle.className = 'font-bold text-base sm:text-lg text-emerald-400';
+            } else {
+                const correctOpt = q.options[q.correctIndex];
+                feedbackBox.classList.add('bg-rose-950/40', 'border-rose-500/40');
+                feedbackIcon.innerHTML = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-500/20 text-rose-400 font-bold">✕</span>`;
+                feedbackTitle.textContent = `មិនត្រឹមត្រូវទេ — ចម្លើយត្រឹមត្រូវគឺ ${correctOpt.label}) ${correctOpt.text}`;
+                feedbackTitle.className = 'font-bold text-base sm:text-lg text-rose-400';
+            }
+
+            feedbackMeaning.textContent = q.meaning;
+            feedbackExample.textContent = q.exampleCss;
+
+            // Reveal Next Button
+            document.getElementById('next-container').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                updateHUD();
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // ==========================================
+        // 5. RESULTS & REVIEW BREAKDOWN
+        // ==========================================
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            const total = quizData.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('final-score').textContent = `${score}/${total}`;
+            document.getElementById('final-percent').textContent = `${percent}%`;
+            document.getElementById('final-streak').textContent = maxStreak;
+
+            // Performance Badge & Message in Khmer
+            const emojiEl = document.getElementById('result-emoji');
+            const titleEl = document.getElementById('result-badge-title');
+            const descEl = document.getElementById('result-badge-desc');
+
+            if (score >= 8) {
+                emojiEl.textContent = '🏆';
+                titleEl.textContent = 'អស្ចារ្យណាស់! អ្នកគឺជាអ្នកជំនាញ CSS';
+                descEl.textContent = 'សូមអបអរសាទរ! អ្នកចងចាំ និងយល់ច្បាស់អំពី CSS Text & Font Properties ទាំងអស់បានយ៉ាងល្អឥតខ្ចោះ។';
+                playTone('finish');
+                launchConfetti();
+            } else if (score >= 5) {
+                emojiEl.textContent = '🚀';
+                titleEl.textContent = 'ល្អបង្គួរ! ខិតខំបន្តិចទៀត';
+                descEl.textContent = 'អ្នកមានមូលដ្ឋានគ្រឹះល្អហើយ! សូមពិនិត្យមើលចម្លើយខាងក្រោមដើម្បីចងចាំ Properties ដែលនៅសល់ឱ្យកាន់តែច្បាស់។';
+                playTone('correct');
+            } else {
+                emojiEl.textContent = '💻';
+                titleEl.textContent = 'កុំបោះបង់! សាកល្បងម្តងទៀត';
+                descEl.textContent = 'ការរៀនសរសេរកូដត្រូវការការអនុវត្តជាប្រចាំ។ សូមអានការពន្យល់ខាងក្រោម រួចចុច "លេងម្តងទៀត" ដើម្បីទទួលបានពិន្ទុខ្ពស់!';
+            }
+
+            // Build 10-Question Breakdown List
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((record) => {
+                const q = quizData[record.questionIndex];
+                const userOpt = q.options[record.selectedIndex];
+                const correctOpt = q.options[q.correctIndex];
+
+                const item = document.createElement('div');
+                item.className = `p-4 sm:p-5 rounded-xl border ${
+                    record.isCorrect 
+                        ? 'bg-void/80 border-emerald-500/25' 
+                        : 'bg-void/80 border-rose-500/30'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-2.5">
+                        <div class="font-semibold text-white text-sm sm:text-base leading-relaxed">
+                            ${q.questionHtml}
+                        </div>
+                        <span class="shrink-0 px-2.5 py-1 rounded-md text-xs font-bold ${
+                            record.isCorrect 
+                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' 
+                                : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                        }">
+                            ${record.isCorrect ? '✓ ត្រូវ' : '✕ ខុស'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+                        <div class="px-3 py-2 rounded-lg bg-surface border border-white/5">
+                            <span class="text-slate-400 block mb-0.5">ចម្លើយរបស់អ្នក៖</span>
+                            <span class="${record.isCorrect ? 'text-emerald-400' : 'text-rose-400'} ${userOpt.isCode ? 'font-mono' : 'font-khmer'} font-semibold">
+                                ${userOpt.label}) ${userOpt.text}
+                            </span>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-surface border border-white/5">
+                            <span class="text-slate-400 block mb-0.5">ចម្លើយត្រឹមត្រូវ៖</span>
+                            <span class="text-neon ${correctOpt.isCode ? 'font-mono' : 'font-khmer'} font-semibold">
+                                ${correctOpt.label}) ${correctOpt.text}
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                reviewList.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            stopConfetti();
+            startQuiz();
+        }
+
+        // ==========================================
+        // 6. CELEBRATORY CONFETTI ENGINE
+        // ==========================================
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        }
+
+        window.addEventListener('resize', resizeConfettiCanvas);
+        window.onload = function() {
+            resizeConfettiCanvas();
+        };
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            resizeConfettiCanvas();
+
+            const colors = ['#FFD400', '#10B981', '#38BDF8', '#F43F5E', '#A855F7', '#FFFFFF'];
+            confettiParticles = [];
+
+            for (let i = 0; i < 120; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3.5 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 6 - 3
+                });
+            }
+
+            let frames = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frames++;
+
+                confettiParticles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                if (frames < 220) {
+                    confettiAnimId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+            animateConfetti();
+        }
+
+        function stopConfetti() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById('confetti-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+    </script>
+</body>
+</html>

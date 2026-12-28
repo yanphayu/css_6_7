@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .menu{
+            text-align: center;
+            background-color: red;
+            padding-block: 0.5rem;
+            cursor: pointer;
+        }
+
+        a{
+            text-decoration: none;
+            color: white;
+        }
+        .menu-item{
+            display: inline-block;
+            position: relative;
+        }
+        .dropdown{
+            max-height: 0;
+            background-color: rgb(195, 195, 195);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: absolute;
+            width: 100%;
+        }
+        
+        .menu-link:hover + .dropdown {
+            max-height: 200px;
+        }
+        .dropdown:hover{
+            max-height: 200px;
+        }
+        .menu-link:hover{
+            text-decoration: underline;
+        }
+        .dropdown-item:hover{
+            background-color: gray;
+        }
+    </style>
+</head>
+<body>
+    <ul class="menu">
+        <li class="menu-item">
+            <a class="menu-link" href="">Dropdown</a>
+            <ul class="dropdown">
+                <li class="dropdown-item">option</li>
+                <li class="dropdown-item">option</li>
+                <li class="dropdown-item">option</li>
+            </ul>
+        </li>
+        <li class="menu-item">
+            <a class="menu-link" href="">Dropdown</a>
+            <ul class="dropdown">
+                <li class="dropdown-item">option</li>
+                <li class="dropdown-item">option</li>
+                <li class="dropdown-item">option</li>
+            </ul>
+        </li>
+    </ul>
+</body>
+</html>

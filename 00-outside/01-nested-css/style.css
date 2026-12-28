@@ -1,0 +1,21 @@
+/* ul li{
+    color: red;
+} */
+li{
+    color: green;
+}
+ul{
+    li{
+        color: red;
+
+        ul{
+            li{
+                color: blue;
+                list-style-image: linear-gradient(red,blue);
+            }
+        }
+    }
+    :nth-child(3){
+        list-style: none;
+    }
+}

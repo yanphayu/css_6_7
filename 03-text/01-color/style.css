@@ -1,0 +1,25 @@
+.name{
+    /* color: color-name; */
+    color: gold;
+}
+.rgb{
+    /* color: rgb(red,green,blue); */
+    /* red: 0-255
+    green: 0-255
+    blue: 0-255 */
+
+    /* color: rgb(255,0,0); */
+    /* color: rgb(0,255,0); */
+    /* color: rgb(0,0,255); */
+
+    /* color: rgba(red,green,blue,alpha); */
+    /* color: rgba(225, 0, 255, 1); */
+    color: rgb(154, 250, 20);
+    color: rgb(247, 0, 0);
+}
+.hex{
+    /* color: #RRGGBB; */
+    /* color: #RRGGBBAA; */
+    color: #ff000098;
+    color: #FED24F;
+}

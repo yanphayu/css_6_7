@@ -1,0 +1,32 @@
+/* grouping selector
+tag-name1,tag-name2,tag-name3,...{
+    property: value;
+} */
+h1,p,div,span{
+    color: blue;
+    background-color: dodgerblue;
+}
+
+/* #id1,#id2,#id3,...{
+    property: value;
+} */
+#title1,#title2,#title3{
+    color: red;
+    background-color: pink;
+}
+
+/* .class1,.class2,...{
+    property: value;
+} */
+.text1,.text2,.text3{
+    color: gold;
+    background-color: darkgoldenrod;
+}
+
+/* tag or #id or .class , tag or #id or .class , ...{
+    property: value;
+} */
+h5,#mix1,.mix2{
+    color: green;
+    background-color: aquamarine;
+}

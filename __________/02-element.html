@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo element</title>
+    <style>
+        p::before{
+            content: "❤️";
+        }
+        p::after{
+            content: "🔥";
+        }
+        div::first-letter{
+            color: red;
+        }
+        div::first-line{
+            color: blue;
+        }
+        *::selection{
+            color: white;
+            background-color: rgba(0, 0, 0, 0.374);
+        }
+        input::placeholder{
+            color: rgba(255, 0, 0, 0.347);
+        }
+    </style>
+</head>
+<body>
+    <p>Hello</p>
+    <div>
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis, molestias?
+    </div>
+    <input type="text" placeholder="text me">
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      select {
+        appearance: base-select;
+        border: 1px solid gray;
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+      }
+      select::picker(select) {
+        appearance: base-select;
+        background: white;
+        margin-top: 1px;
+        border: 1px solid gray;
+        border-radius: 8px;
+      }
+      option:hover {
+        background: lightblue;
+      }
+      select:open::picker-icon{
+        transform: rotate(180deg);
+      }
+      option::checkmark{
+        /* content: "+"; */
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <select>
+      <option value="">Choose Language</option>
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="js">JavaScript</option>
+    </select>
+  </body>
+</html>

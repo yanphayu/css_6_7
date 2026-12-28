@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./03-font_face/style.css" />
+        <title>Font style</title>
+        <style>
+            .text1 {
+                font-style: italic;
+            }
+            .text2 {
+                /* text-decoration: line-through; */
+                /* text-decoration: underline; */
+                /* text-decoration: overline dashed; */
+                /* text-decoration: overline dotted; */
+                text-decoration: overline solid;
+            }
+            .text3 {
+                /* end = right */
+                /* start = left */
+                /* text-align: start; */
+                /* text-align: center; */
+                /* text-align: justify; */
+                text-align: right;
+            }
+            .text4 {
+                /* text-shadow: x,y,size,color; */
+                background-color: black;
+                color: greenyellow;
+                text-shadow:
+                    0 0 2px greenyellow,
+                    -1px -1px 2px greenyellow;
+            }
+            .text5 {
+                /* text-transform: lowercase; */
+                /* text-transform: uppercase; */
+                /* text-transform: none; useless */
+                text-transform: capitalize;
+            }
+            .text6 {
+                letter-spacing: 5px;
+            }
+            .text7 {
+                line-height: 25px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- p.text${Hello World}*7 -->
+        <p class="text1">font-style: italic;</p>
+        <p class="text2">text-decoration: overline solid;</p>
+        <p class="text3">text-align: end;</p>
+        <p class="text4">Hello World</p>
+        <p class="text5">text-transform: capitalize;</p>
+        <p class="text6">letter-spacing: 5px;</p>
+        <p class="text7">
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex iste
+            necessitatibus voluptatem labore fuga. Quos quisquam veritatis
+            adipisci earum nihil ducimus consequuntur ullam aspernatur obcaecati
+            assumenda architecto nam voluptatum sint, magni, laborum ab, tempora
+            esse reprehenderit odio commodi maxime est. Beatae fuga voluptas
+            doloribus dignissimos vero. Officia quam ex eius.
+        </p>
+    </body>
+</html>

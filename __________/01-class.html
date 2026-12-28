@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo class</title>
+    <style>
+        div{
+            width: 100px;
+            height: 100px;
+            margin: 1rem;
+            background-color: dodgerblue;
+            color: white;
+        }
+        .hover:hover{
+            background-color: red;
+        }
+        .active:active{
+            background-color: red;
+        }
+        .focus:focus{
+            outline: none;
+            border-color: red;
+        }
+        .checked:checked{
+            accent-color: red;
+        }
+        .visited:visited{
+            color: red;
+        }
+        a:link{
+            color: black;
+        }
+        button:disabled{
+            background-color: red;
+            color: white;
+        }
+        ul :first-child{
+            color: red;
+        }
+        ul :last-child{
+            color: blue;
+        }
+        ul :nth-child(2){
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="hover">hover</div>
+    <div class="active">active</div>
+    <input type="text" class="focus" placeholder="focus">
+    <input type="checkbox" class="checked">
+    <button disabled>disabled</button>
+    <a href="#" class="visited">visited</a>
+    <a href="#" class="link">link</a>
+
+    <ul>
+        <li>apple</li>
+        <li>coconut</li>
+        <li>mango</li>
+        <li>banana</li>
+    </ul>
+
+</body>
+</html>

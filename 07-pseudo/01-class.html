@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudu class</title>
+    <style>
+        button:hover{
+            text-decoration: underline;
+            text-decoration-color: white;
+            background-color: red;
+        }
+        button:active{
+            background-color: blue;
+        }
+        input{ outline: none; }
+        input:focus{
+            border-color: gold;
+        }
+        a:visited{
+            color: red;
+        }
+        input[type="checkbox"]:checked{
+            accent-color: red;
+        }
+        button:disabled{
+            font-size: 3rem;
+        }
+        ul :first-child{
+            color: red;
+        }
+        ul :last-child{
+            color: blue;
+        }
+        ul :nth-child(2){
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h3>1. hover and active</h3>
+    <button>Hover | Click</button>
+
+    <h3>2. focus</h3>
+    <input type="text">
+
+    <h3>3. visited</h3>
+    <a href="https://www.google.com/" target="_blank">google.com</a>
+
+    <h3>4. checked</h3>
+    <input type="checkbox">
+
+    <h3>5. disabled</h3>
+    <button disabled>Disable</button>
+
+    <h3>6. child</h3>
+    <ul>
+        <li>Apple</li>
+        <li>Coconut</li>
+        <li>Orange</li>
+        <li>Mango</li>
+    </ul>
+</body>
+</html>
