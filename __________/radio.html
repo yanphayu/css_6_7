@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Trick</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            width: 780px;
+            height: 600px;
+            margin: 5rem auto;
+
+            display: flex;
+            gap: 10px;
+        }
+        input[type="radio"]{
+            appearance: none;
+            min-width: 80px;
+            border-radius: 100px;
+
+            transition: all 0.3s linear;
+        }
+        input[type="radio"]:checked{
+            flex-grow: 1;
+            border-radius: 50px;
+        }
+        .container :first-child{
+            background: url(https://i.pinimg.com/736x/d5/f5/8b/d5f58b8e85aa1dc77cefa63e053c5873.jpg);
+            background-size: auto 100%;
+        }
+        .container :nth-child(2){
+            background: url(https://i.pinimg.com/736x/ef/bd/4c/efbd4c02b321410e397cd56f17259f02.jpg);   
+            background-size: auto 100%;
+        }
+        .container :nth-child(3){
+            background: url(https://i.pinimg.com/736x/d1/67/da/d167dad1446fe635b84db2cf48d5d952.jpg);
+            background-size: auto 100%;
+        }
+        .container :last-child{
+            background: url(https://i.pinimg.com/1200x/d1/42/3e/d1423e614edc50f08e62e25e2fd6d41e.jpg);
+            background-size: auto 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="radio" name="show">
+        <input type="radio" name="show">
+        <input type="radio" name="show">
+        <input type="radio" name="show" checked>
+    </div>
+</body>
+</html>

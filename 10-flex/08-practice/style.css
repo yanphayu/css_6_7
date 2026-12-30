@@ -1,0 +1,136 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+body{
+    display: flex;
+    gap: 2rem;
+    flex-direction: column;
+}
+header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header .navbar{
+    width: 85%;
+    height: 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .navbar .navbar-brand{
+    width: 30%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+}
+header .navbar .navbar-brand span{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header .navbar .navbar-menu{
+    width: 40%;
+    height: 100%;
+}
+header .navbar .navbar-menu ul{
+    height: 100%;
+    list-style: none;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+header .navbar .navbar-menu ul li{
+    font-size: 1.2rem;
+}
+
+header .navbar .navbar-action{
+    width: 30%;
+    height: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+header .navbar .navbar-action button{
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+
+    color: white;
+    background-color: black;
+}
+main{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+main .hero{
+    width: 80%;
+    height: 480px;
+    border-radius: 10px;
+    display: flex;
+    background-color: rgba(128, 128, 128, 0.288);
+}
+
+main .hero .hero-left{
+    width: 50%;
+    padding: 3rem;
+
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+main .hero .hero-left .hero-left-item{
+    flex-grow: 1;
+}
+main .hero .hero-left :nth-child(1){
+    font-size: 36px;
+
+    display: flex;
+    align-items: center;
+}
+main .hero .hero-left :nth-child(2){
+    font-size: 36px;
+
+    display: flex;
+    align-items: center;
+}
+main .hero .hero-left :nth-child(4){
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    align-items: center;
+}
+main .hero .hero-left :nth-child(4) button{
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+
+    color: white;
+    background-color: black;   
+}
+main .hero .hero-left :nth-child(4) :nth-child(2){
+    color: black;
+    background-color: transparent;   
+    border: 1px solid black;
+}
+
+main .hero .hero-right{
+    width: 50%;
+
+    display: flex;
+    justify-content: center;
+}
+main .hero .hero-right img{
+    height: 100%;
+}

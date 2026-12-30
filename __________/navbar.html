@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navbar</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.2s ease-in-out;
+        }
+        header{
+            padding:1rem 10%;
+        }
+        nav{
+            border:5px solid black;
+            padding: 10px;
+            border-radius: 100px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .brand{
+            min-width: calc(100% / 3);
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        nav .brand img{
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 5px solid black;
+        }
+        nav ul{
+            min-width: calc(100% / 3);
+            list-style: none;
+            padding-left: 1rem;
+
+            display: flex;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+        nav ul li{
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 10px 20px;
+        }
+        nav ul li:hover{
+            background: black;
+            color: white;
+            border-radius: 100px;
+        }
+        nav .action{
+            min-width: calc(100% / 3);
+            padding-right: 10px;
+
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        nav .action button{
+            padding: 10px 20px;
+            font-size: 1rem;
+            
+            border-radius: 100px;
+            background: none;
+            border: 5px solid black;
+            cursor: pointer;
+        }
+        nav .action button:hover{
+            background: black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li>Menu</li>
+                <li>Menu</li>
+                <li>Menu</li>
+                <li>Menu</li>
+            </ul>
+            <div class="brand">
+                <img src="https://i.pinimg.com/736x/d3/9f/e9/d39fe93ee45f1766b63d360fbfb11771.jpg">
+            </div>
+            <div class="action">
+                <button>Sign up</button>
+                <button>Sign in</button>
+            </div>
+        </nav>
+    </header>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            user-select: none;
+        }
+
+        .ads {
+            background-color: rgba(0, 0, 0, 0.8);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.2);
+            padding-block: 5px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar-container {
+            border-bottom: 1px solid black;
+            position: sticky;
+            top: 0;
+        }
+
+        .navbar {
+            width: 80%;
+            height: 60px;
+            margin-inline: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .navbar-item {
+            height: 100%;
+        }
+
+        .navbar .navbar-item:nth-child(1) {
+            width: 20%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .navbar .navbar-item:nth-child(1) span {
+            font-size: 2rem;
+            font-weight: 500;
+            color: rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+        }
+
+        .navbar .navbar-item:nth-child(2) {
+            width: 60%;
+        }
+
+        .navbar .navbar-item:nth-child(2) ul {
+            height: 100%;
+            list-style: none;
+            font-size: 18px;
+
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .navbar .navbar-item:nth-child(2) ul li {
+            height: 100%;
+            flex: 1;
+            color: rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            transition: all 0.3s ease-in-out;
+        }
+
+        .navbar .navbar-item:nth-child(2) ul li:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar .navbar-item:nth-child(3) {
+            width: 30%;
+
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .navbar .navbar-item:nth-child(3) .item {
+            height: 100%;
+            flex-grow: 1;
+            color: rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            transition: all 0.3s ease-in-out;
+        }
+
+        .navbar .navbar-item:nth-child(3) .item:not(.item:first-child):hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        main {
+            width: 80%;
+            margin-inline: auto;
+            padding-block: 1.5rem;
+
+            display: flex;
+            gap: 1.5rem;
+            justify-content: flex-start;
+        }
+
+        main .menu-bar {
+            width: 20%;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        main .menu-bar label {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-bottom: none;
+            background-color: rgb(127, 173, 57);
+            color: aliceblue;
+        }
+
+        main .menu-bar ul {
+            width: 100%;
+            list-style: none;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-top: none;
+        }
+
+        main .menu-bar ul li {
+            padding: 10px;
+        }
+
+        main .menu-bar ul li:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        main .menu-container {
+            width: 80%;
+
+            display: flex;
+            gap: 1.5rem;
+            flex-direction: column;
+        }
+
+        main .menu-container .menu-filter {
+            width: 100%;
+            display: flex;
+            gap: 1px;
+            justify-content: flex-start;
+        }
+
+        main .menu-container .menu-filter select {
+            appearance: base-select;
+            width: 200px;
+            height: 100%;
+            padding: 10px 20px;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            color: rgba(0, 0, 0, 0.5);
+            font-weight: 500;
+            border-radius: 0;
+        }
+
+        main .menu-container .menu-filter select::picker(select) {
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            appearance: base-select;
+            border-top: none;
+        }
+
+        main .menu-container .menu-filter select option {
+            padding: 10px 20px;
+        }
+
+        main .menu-container .menu-filter select option::checkmark {
+            display: none;
+        }
+
+        main .menu-container .menu-filter input[type='text'] {
+            appearance: none;
+            flex: 1;
+            height: 100%;
+            font-size: 1rem;
+            border-radius: 0;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            padding-inline: 10px;
+        }
+
+        main .menu-container .menu-filter input[type='text']:focus {
+            border-radius: 0;
+            border: 2px solid black;
+            outline: none;
+        }
+
+        main .menu-container .menu-filter button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: rgb(127, 173, 57);
+            color: aliceblue;
+            border: none;
+        }
+
+        main .menu-container .menu-filter span {
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        main .menu-container .menu-img {
+            height: 500px;
+            background-color: red;
+            position: relative;
+        }
+
+        main .menu-container .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        main .menu-container .menu-img .overlay{
+            height: 100%;
+            width: 50%;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: aliceblue;
+
+            position: absolute;
+            left: 0;
+            z-index: 99;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        main .menu-container .menu-img .overlay .item{
+            flex-grow: 1;
+            padding-inline: 1rem;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+
+            &:nth-child(2){
+                font-size: 60px;
+                font-weight: 700;
+                line-height: 1;
+            }
+
+            &:last-child button{
+                padding: 1rem 2rem;
+                font-size: 1.5rem;
+                color: aliceblue;
+                background-color: rgb(127, 173, 57);
+                border: none;
+            }
+        }
+
+        main .menu-bar #menu-active {
+            display: none;
+        }
+
+        main .menu-bar ul {
+            visibility: hidden;
+        }
+
+        main .menu-bar #menu-active:checked+ul {
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ads">Free delivery on orders over $60</div>
+    <div class="navbar-container">
+        <div class="navbar">
+            <div class="navbar-item">
+                <span>Ogani</span>
+            </div>
+            <div class="navbar-item">
+                <ul>
+                    <li>Home</li>
+                    <li>Shop</li>
+                    <li>Departments</li>
+                    <li>Pages</li>
+                    <li>Journal</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="navbar-item">
+                <div class="item"></div>
+                <div class="item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-search" viewBox="0 0 16 16">
+                        <path
+                            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                    </svg>
+                </div>
+                <div class="item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-heartbreak" viewBox="0 0 16 16">
+                        <path
+                            d="M8.867 14.41c13.308-9.322 4.79-16.563.064-13.824L7 3l1.5 4-2 3L8 15a38 38 0 0 0 .867-.59m-.303-1.01-.971-3.237 1.74-2.608a1 1 0 0 0 .103-.906l-1.3-3.468 1.45-1.813c1.861-.948 4.446.002 5.197 2.11.691 1.94-.055 5.521-6.219 9.922m-1.25 1.137a36 36 0 0 1-1.522-1.116C-5.077 4.97 1.842-1.472 6.454.293c.314.12.618.279.904.477L5.5 3 7 7l-1.5 3zm-2.3-3.06-.442-1.106a1 1 0 0 1 .034-.818l1.305-2.61L4.564 3.35a1 1 0 0 1 .168-.991l1.032-1.24c-1.688-.449-3.7.398-4.456 2.128-.711 1.627-.413 4.55 3.706 8.229Z" />
+                    </svg>
+                </div>
+                <div class="item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-arrows" viewBox="0 0 16 16">
+                        <path
+                            d="M1.146 8.354a.5.5 0 0 1 0-.708l2-2a.5.5 0 1 1 .708.708L2.707 7.5h10.586l-1.147-1.146a.5.5 0 0 1 .708-.708l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L13.293 8.5H2.707l1.147 1.146a.5.5 0 0 1-.708.708z" />
+                    </svg>
+                </div>
+                <div class="item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-cart" viewBox="0 0 16 16">
+                        <path
+                            d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="menu-bar">
+            <label for="menu-active">All departments</label>
+            <input type="checkbox" id="menu-active" checked>
+            <ul>
+                <li>Fresh vegetables</li>
+                <li>Fruit & berries</li>
+                <li>Salad & herbs</li>
+                <li>Dairy & eggs</li>
+                <li>Bakery counter</li>
+                <li>Pantry staples</li>
+                <li>Juices & drinks</li>
+                <li>Weekly boxes</li>
+            </ul>
+        </div>
+        <div class="menu-container">
+            <div class="menu-filter">
+                <select>
+                    <option>Fresh vegetables</option>
+                    <option>Fruit & berries</option>
+                    <option>Salad & herbs</option>
+                    <option>Dairy & eggs</option>
+                    <option>Bakery counter</option>
+                    <option>Pantry staples</option>
+                    <option>Juices & drinks</option>
+                    <option>Weekly boxes</option>
+                </select>
+                <input type="text" placeholder="What are you looking for?">
+                <button>SEARCH</button>
+                <span>SUPPORT</span>
+            </div>
+            <div class="menu-img">
+                <div class="overlay">
+                    <div class="item">FREE DELIVERY OVER $60</div>
+                    <div class="item">Fresh produce,picked this morning</div>
+                    <div class="item">Vegetables, fruit and pantry staples from farms within a day's drive.</div>
+                    <div class="item">
+                        <button>SHOP THE MARKET</button>
+                    </div>
+                </div>
+                <img src="https://preview.colorlib.com/theme/ogani/assets/img/hero-panel.jpg">
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
